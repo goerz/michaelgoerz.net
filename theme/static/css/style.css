@@ -300,10 +300,12 @@ pre code {
 
 @media (min-width: 768px) {
     .site-search {
+        /* Shrinks when the menu leaves less space, as on an upright iPad */
+        flex: 0 1 11rem;
+        min-width: 6rem;
         margin: 0 0 0 .75rem;
     }
     .site-search .form-control {
-        width: 11rem;
         font-size: .9rem;
     }
 }
@@ -311,6 +313,7 @@ pre code {
 /* On narrow screens, the theme toggle sits next to the navbar toggler; on wide
 screens, it comes after the search field */
 .theme-toggle {
+    flex: none;
     width: 2.25rem;
     height: 2.25rem;
     margin-left: auto;
