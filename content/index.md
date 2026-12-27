@@ -1,7 +1,7 @@
 ---
 Section: Research
 Template: profile.html
-ProfilePicture: images/profilepic.jpg
+ProfilePicture: images/portrait.jpg
 Bibliography: [
     [PhD Thesis, ./content/research/phdthesis.bib],
     [Preprints, ./content/research/preprints.bib],

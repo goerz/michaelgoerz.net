@@ -632,8 +632,8 @@ screens, it comes after the search field */
     }
     .profile-sidebar {
         align-self: start;
-        /* Align with the top of the bio, below the page title */
-        padding-top: 4.5rem;
+        /* Align with the first line of the bio, below the page title */
+        padding-top: 5rem;
     }
 }
 
@@ -644,9 +644,27 @@ screens, it comes after the search field */
     margin-bottom: 2.5rem;
 }
 
-.bio-photo {
+.bio .bio-photo {
     flex: 0 0 auto;
+    width: 148px;
+    height: 200px;
+    object-fit: cover;
+    object-position: 50% 0;
     border-radius: var(--radius);
+}
+
+@media (min-width: 768px) {
+    /* From the capitals of the first line to the last baseline of the text */
+    .bio {
+        align-items: stretch;
+    }
+    .bio .bio-photo {
+        width: 192px;
+        height: auto;
+        margin: .45rem 0 .5rem;
+        /* The height of the text alone determines the height of the photo */
+        contain: size;
+    }
 }
 
 .bio-text p:last-child {
