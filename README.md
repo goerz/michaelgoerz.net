@@ -101,6 +101,21 @@ To run the notebooks, use the `michaelgoerz-net` Jupyter kernel (display name "m
 * `make uninstall-kernel` removes the kernel again.
 
 
+## Fonts
+
+Text is set in [Source Sans](https://github.com/adobe-fonts/source-sans) and code in [JuliaMono](https://github.com/cormullion/juliamono). Both are served from `theme/static/fonts/`. Formulas use the default font of MathJax, scaled to 92% (`MATHJAX_SCRIPT` in `conf.py`).
+
+The script `build_fonts.py` generates the font files and `theme/static/css/fonts.css`. It looks at the generated pages, and reduces each font to the Unicode blocks that the pages use. The mathematical symbols of JuliaMono are in separate files, which a browser loads only for pages with such symbols in code. The results are committed, so the script is not part of the normal build.
+
+After adding a note with unusual characters, run `make check-fonts`. If characters are missing, download and unpack the fonts (`VF-source-sans-*.zip` and `JuliaMono-ttf.zip` from the GitHub releases of the two projects; currently 3.052R and v0.63.2), and run
+
+```
+uv run --no-project build_fonts.py SOURCE_SANS_DIR JULIAMONO_DIR
+```
+
+The names of the font files contain a hash of their content, so they never need to be refetched. The `font-display: optional` setting for Source Sans means that a page does not change its font after it has been shown: if Source Sans does not arrive in time, the page stays in Arial or Roboto, adjusted to the same line length, and the next page uses Source Sans.
+
+
 ## Deployment
 
 The website is built and deployed by the GitHub Actions workflow in `.github/workflows/build.yml`. It runs on every push to any branch, and it can be started manually from the "Actions" tab of the repository on GitHub ("Run workflow").

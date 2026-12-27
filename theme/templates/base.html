@@ -49,6 +49,11 @@
   {% block mathjax %}
   {% endblock %}
 
+  {# No `?v=` here: the URLs must be the same as in fonts.css #}
+  {% for font in PRELOAD_FONTS %}
+  <link rel="preload" href="{{ SITEURL }}/theme/fonts/{{ font }}" as="font" type="font/woff2" crossorigin>
+  {% endfor %}
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/fonts.css?v={{ THEME_VERSION }}">
   <link rel="stylesheet" href="{{ SITEURL }}/theme/css/bootstrap.min.css?v={{ THEME_VERSION }}">
   <link rel="stylesheet" href="{{ SITEURL }}/theme/fontawesome/css/fontawesome.min.css?v={{ THEME_VERSION }}">
   <link rel="stylesheet" href="{{ SITEURL }}/theme/fontawesome/css/solid.min.css?v={{ THEME_VERSION }}">

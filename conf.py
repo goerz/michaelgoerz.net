@@ -81,6 +81,12 @@ THEME_VERSION = hashlib.sha256(
     )
 ).hexdigest()[:10]
 
+# Loaded early, since text is set in a fallback font if they come in too late.
+# See build_fonts.py
+PRELOAD_FONTS = sorted(
+    f.name for f in Path("theme/static/fonts").glob("source-sans-*.woff2")
+)
+
 Tag.URL = "tags.html#collapse-{slug}"
 Category.URL = "categories.html#collapse-{slug}"
 
@@ -91,6 +97,9 @@ MathJax = {
   tex: {
     inlineMath: [['$', '$'], ['\\(', '\\)']],
     displayMath: [['$$', '$$']]
+  },
+  chtml: {
+    scale: 0.92  // capitals would otherwise be taller than those of the text
   }
 };
 </script>

@@ -1,4 +1,4 @@
-.PHONY: help clean distclean venv black generate preview ipython install-kernel uninstall-kernel jupyter
+.PHONY: help clean distclean venv black generate check-fonts preview ipython install-kernel uninstall-kernel jupyter
 
 define PRINT_HELP_PYSCRIPT
 import re, sys
@@ -36,6 +36,10 @@ distclean: clean uninstall-kernel  ## Restore to a pristine checkout
 
 generate:  ## Generate the website
 	uv run python generate.py
+
+
+check-fonts: generate  ## Report characters missing from the web fonts
+	uv run --no-project build_fonts.py --check
 
 
 preview:  ## Generate and preview the website
