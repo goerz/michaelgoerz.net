@@ -113,7 +113,7 @@ After adding a note with unusual characters, run `make check-fonts`. If characte
 uv run --no-project build_fonts.py SOURCE_SANS_DIR JULIAMONO_DIR
 ```
 
-The names of the font files contain a hash of their content, so they never need to be refetched. The `font-display: optional` setting for Source Sans means that a page does not change its font after it has been shown: if Source Sans does not arrive in time, the page stays in Arial or Roboto, adjusted to the same line length, and the next page uses Source Sans.
+The names of the font files contain a hash of their content, so they never need to be refetched. The `font-display: optional` setting for Source Sans means that a page does not change its font after it has been shown: if Source Sans does not arrive in time, the page stays in the system font, and the next page uses Source Sans.
 
 
 ## Deployment

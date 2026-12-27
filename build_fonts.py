@@ -71,77 +71,6 @@ File names contain a hash of the content, so the fonts can be cached forever.
 */
 """
 
-# The size of each fallback font is adjusted so that lines are about as long as
-# in Source Sans. The family names are used in style.css. Arial and Liberation
-# Sans have the same widths. The ascent and descent are those of Source Sans.
-CSS_FALLBACK = """
-@font-face {
-    font-family: "Fallback Arial";
-    font-style: normal;
-    font-weight: 400;
-    src: local("Arial"), local("Liberation Sans");
-    size-adjust: 93.3%;
-    ascent-override: 107.2%;
-    descent-override: 34.9%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "Fallback Arial";
-    font-style: normal;
-    font-weight: 600 700;
-    src: local("Arial Bold"), local("Liberation Sans Bold");
-    size-adjust: 91%;
-    ascent-override: 109.9%;
-    descent-override: 35.8%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "Fallback Arial";
-    font-style: italic;
-    font-weight: 400;
-    src: local("Arial Italic"), local("Liberation Sans Italic");
-    size-adjust: 90.8%;
-    ascent-override: 110.1%;
-    descent-override: 35.9%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "Fallback Roboto";
-    font-style: normal;
-    font-weight: 400;
-    src: local("Roboto"), local("Roboto Regular");
-    size-adjust: 93.9%;
-    ascent-override: 106.5%;
-    descent-override: 34.7%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "Fallback Roboto";
-    font-style: normal;
-    font-weight: 600 700;
-    src: local("Roboto Bold");
-    size-adjust: 96%;
-    ascent-override: 104.2%;
-    descent-override: 34.0%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "Fallback Roboto";
-    font-style: italic;
-    font-weight: 400;
-    src: local("Roboto Italic");
-    size-adjust: 93.1%;
-    ascent-override: 107.4%;
-    descent-override: 35.0%;
-    line-gap-override: 0%;
-}
-"""
-
 
 def used_blocks(chars):
     """Return a dict of the characters in each Unicode block used in `chars`."""
@@ -293,7 +222,7 @@ def main(source_sans, juliamono):
     css = CSS_HEADER
     for name, (_, (family, *descriptors)) in zip(names, jobs):
         css += font_face(family, name, *descriptors)
-    CSS.write_text(css + CSS_FALLBACK, encoding="utf8")
+    CSS.write_text(css, encoding="utf8")
     return check()
 
 
